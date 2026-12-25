@@ -4,3 +4,5 @@ mypy==2.5.0
 pydantic==2.14.4
 PyYAML==6.0.5
 types-PyYAML==6.0.12.20261223
+networkx==3.7
+types-networkx==3.7.0.20261221

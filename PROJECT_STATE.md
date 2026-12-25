@@ -2,7 +2,7 @@
 
 - **Repository name (planned):** `agent-identity-guard` (private)
 - **Current phase:** G0 — Setup and research (weeks 1–2)
-- **Last step:** G1 step 1.4 — Risky chains A-F planted with ground truth (2026-12-25)
+- **Last step:** G1 steps 1.5-1.7 — Collectors, graph and rule ranking; all six chains found (2026-12-25)
 - **Status:** Google Docs reconnected on Umar's chosen account and Project Book recreated there; GitHub connected as Umar-defender (private repo created by Umar, first skeleton commit pushed and verified); roadmap written before building; Google Drive connected (same account as Docs), FYP folder created; Google Sheets still pending. No feature code written. No feature code written.
 
 - **Deadline:** 2 to 3 months from 2026-12-25 (12-week compressed plan, core by week 10)
