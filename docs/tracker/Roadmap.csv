@@ -1,0 +1,7 @@
+Gate,Weeks,Build,Accept when,Status
+G0 Setup and research,1,"Repository, CI, Doc, Sheet, literature",Clean clone passes CI,In progress
+G1 Map,2-3,"Lab, collectors, graph, rule score, baseline tools","Edge accuracy measured, chains A-F found",Not started
+G2 Attack and rank,4-5,"Attackers, graph generator, ML ranker",Ranker compared with rules on unseen graphs,Not started
+G3 Harden,6-7,"Task checker, greedy search, exact solver on small graphs, safe apply and rollback",Attack success falls and tasks still work,Not started
+G4 Enforce,8,"Runtime events, detector, adaptive attacker","Staged misuse tested, false positives reported",Not started
+G5 Evaluate and release,9-10 (+11-12 buffer),"Full experiments, report outline, slides, demo",v1.0.0 reproducible from a clean clone,Not started

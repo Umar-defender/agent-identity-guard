@@ -1,0 +1,12 @@
+Tool,Version,Purpose,Install command
+git,2.43.0,Version control,present
+Python,3.12.3,Main language,present
+GNU Make,4.3,Reproduce commands,present
+Node,v24.22.1,Dashboard tooling if needed,present
+Docker,not installed,Containers/lab,step 0.5
+kubectl,not installed,Kubernetes CLI,step 0.5
+kind,not installed,Local Kubernetes,step 0.5
+Terraform,not installed,Hardening as code,step 0.5
+OPA,not installed,Policy enforcement,step 0.5
+Trivy,not installed,Dependency/image scan,step 0.5
+gitleaks,not installed,Secret scanning,step 0.5

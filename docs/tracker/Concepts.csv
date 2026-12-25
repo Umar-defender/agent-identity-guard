@@ -1,0 +1,3 @@
+Term,Simple meaning,Analogy,File that uses it
+Identity chain,A path of permissions from an agent to critical data,A trail of doors where each key opens the next,
+Purpose manifest,"YAML declaring an agent job, allowed tools/resources, normal volume, required tasks",A job description the guard checks actions against,

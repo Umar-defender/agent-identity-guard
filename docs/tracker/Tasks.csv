@@ -1,0 +1,38 @@
+Step,Gate,Task,Check,Status
+0.1,G0,Check tools and access,Missing items are listed,Done - GitHub/Docs/Sheets not connected
+0.2,G0,"Create repository, folders and licence",First commit is on GitHub,Blocked - GitHub connection
+0.3,G0,"Create Doc, Sheet and PROJECT_STATE.md",Links open,Local fallback done; blocked on Google connection
+0.4,G0,"Add CI, pre-commit and secret scanning",An empty test passes,Not started
+0.5,G0,Install and pin tools,Every version command works,Not started
+0.6,G0,Read sources and fill Literature tab,Each entry shows how much was read,Not started
+0.7,G0,"Gap table, research questions, novelty statement",Umar approves them,Not started
+1.1,G1,Define node and edge schema,Invalid data is rejected,Not started
+1.2,G1,Build local lab with kind and LocalStack,One command creates and destroys it,Not started
+1.3,G1,"Five agents, mock tools, purpose manifests",Every required task works,Not started
+1.4,G1,Plant chains A-F and safe controls,"Confirmed by configuration, listed in ground truth",Not started
+1.5,G1,"AWS, Kubernetes and agent collectors (one per step)",Output holds no secret values,Not started
+1.6,G1,Build graph and load Neo4j,Edges match ground truth,Not started
+1.7,G1,Find paths and score by rules,All six chains appear,Not started
+1.8,G1,Compare with existing tools; simple graph page,Results in Experiments tab,Not started
+2.1,G2,Build simulator environment,Fixed seeds repeat results,Not started
+2.2,G2,"Random, greedy, cheapest-path, explorer attackers",Success and step counts recorded,Not started
+2.3,G2,Generate many varied lab graphs,Samples look realistic,Not started
+2.4,G2,Labels and features,Train/test graphs separate; justify path interactions,Not started
+2.5,G2,"Train gradient boosting, compare with rules",Results on unseen graphs,Not started
+2.6,G2,Time-box learning attacker (and GNN if possible),"Result recorded, good or bad",Not started
+3.1,G3,Build task checker,Breaking a needed permission is detected,Not started
+3.2,G3,List permission changes and cost,Each can be undone,Not started
+3.3,G3,Greedy hardening,Attacks fall while tasks still work,Not started
+3.4,G3,Exact solver and baselines,Same change budget for all,Not started
+3.5,G3,Terraform/Kubernetes changes as pull requests,Preview shown before applying,Not started
+3.6,G3,"Apply in lab, test rollback",Lab returns to earlier state,Not started
+4.1,G4,Collect runtime events,Each agent action is visible,Not started
+4.2,G4,Score actions vs purpose and graph impact,Normal and staged misuse tested,Not started
+4.3,G4,"Alert, approval, block responses with kill switch",Every action logged and reversible,Not started
+4.4,G4,Run adaptive attacker,Before/after results reported,Not started
+5.1,G5,"Freeze features, run all experiments",Seeds and settings saved,Not started
+5.2,G5,Build make reproduce,Works from clean clone,Not started
+5.3,G5,"README, documentation, limitations",Every claim has evidence,Not started
+5.4,G5,"Report outline, slides, demo, backup video",Umar rehearses demo,Not started
+5.5,G5,Viva questions quiz,Umar can explain each part,Not started
+5.6,G5,Tag v1.0.0,"CI green; Doc, Sheet, repo agree",Not started

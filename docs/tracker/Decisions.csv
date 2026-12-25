@@ -1,0 +1,2 @@
+Date,Decision,Reason,Alternatives
+2026-12-25,Local Markdown/CSV fallback until Google connects,Brief fallback rule; avoids blocking Step 0,Wait idle

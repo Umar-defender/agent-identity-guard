@@ -1,0 +1,2 @@
+Step,What,Why,How it works inside,How to test
+0.1,Checked GitHub/Docs/Sheets status and local tool versions,Never claim unverified access,Connector status checks returned not_connected; local version commands listed,Re-run status checks after connecting

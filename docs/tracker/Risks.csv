@@ -1,0 +1,6 @@
+Risk,Impact,Mitigation,Status
+RL attacker does not learn by week 12,G2 delay,"Freeze it, keep scripted attackers",Open
+ML no better than rules,Novelty weakens,"Keep simpler method, report both",Open
+Cilium/Tetragon blocked >3 days,G4 delay,"Audit logs, NetworkPolicy, script",Open
+Behind schedule,Missed gate,"Drop industry features first, never tests/honesty",Open
+LocalStack IAM differs from real AWS,Collector mismatch,Verify free offering and behaviour in 0.5/1.5,Open
