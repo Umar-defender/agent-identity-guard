@@ -2,3 +2,5 @@ Date,Experiment,Hypothesis,Setup/seeds,Result,Evidence link
 E1,Attackers on lab graph,random/greedy/cheapest/explorer x 5 agents x 10 seeds,success to prod-data,"random 0.50, greedy 0.80, cheapest 1.00, explorer 0.36",2026-12-25
 E2,ML vs rule ranking,"40 train envs, 20 unseen test envs",precision@10,"rule 0.64, ML 0.64 (tie, honest first result)",2026-12-25
 E3,Hardening on lab,greedy vs exact vs random vs wildcard-only,"dangerous paths, task success, attack success","greedy=exact=3 removals, 17->0 paths, tasks 100%, cheapest attacker 100%->0%; random 3 removals leaves 10 paths; wildcard-only leaves 13",2026-12-25
+E5,RQ1 view ablation,cloud-only vs k8s-only vs agent-only vs unified,planted chains found,"single views 0/6 each, unified 6/6, 17 dangerous paths",2026-12-25
+E6,Probability sensitivity,edge probability scale 0.5/0.8/1.0,cheapest attacker success,10% / 30% / 100%,2026-12-25

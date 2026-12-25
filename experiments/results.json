@@ -102,5 +102,32 @@
     "k": 10.0,
     "train_envs": 40.0,
     "test_envs": 20.0
+  },
+  "view_ablation": {
+    "cloud-only": {
+      "chains_found": 0.0,
+      "chains_total": 6.0,
+      "dangerous_paths": 0.0
+    },
+    "k8s-only": {
+      "chains_found": 0.0,
+      "chains_total": 6.0,
+      "dangerous_paths": 0.0
+    },
+    "agent-only": {
+      "chains_found": 0.0,
+      "chains_total": 6.0,
+      "dangerous_paths": 0.0
+    },
+    "unified": {
+      "chains_found": 6.0,
+      "chains_total": 6.0,
+      "dangerous_paths": 17.0
+    }
+  },
+  "probability_sensitivity": {
+    "scale_0.5": 0.1,
+    "scale_0.8": 0.3,
+    "scale_1.0": 1.0
   }
 }

@@ -1,0 +1,61 @@
+"""Command line: map, attack, harden, detect, export (lab simulation only)."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from agent_identity_guard.collectors import collect_all
+from agent_identity_guard.detector import PurposeDetector, evaluate
+from agent_identity_guard.export import findings_json, findings_sarif
+from agent_identity_guard.graph import build_graph, rank_agent_paths
+from agent_identity_guard.hardening import (
+    apply_removals,
+    exact_harden,
+    fix_preview,
+    greedy_harden,
+)
+from agent_identity_guard.lab import load_manifests
+from agent_identity_guard.policy import network_policy, opa_policy, terraform_notes
+from agent_identity_guard.simulator import run_attackers
+
+ROOT = Path(__file__).resolve().parents[2]
+AGENTS = [f"agent:{n}" for n in ["sales", "devops", "report", "support", "data"]]
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="agent-identity-guard")
+    parser.add_argument("command", choices=["map", "attack", "harden", "detect",
+                                            "export", "policy"])
+    parser.add_argument("--format", choices=["json", "sarif"], default="json")
+    args = parser.parse_args(argv)
+    graph = build_graph(collect_all(ROOT / "lab" / "config"))
+    manifests = load_manifests(ROOT / "lab" / "manifests")
+    if args.command == "map":
+        print(f"{graph.number_of_nodes()} nodes, {graph.number_of_edges()} edges")
+        for score, path in rank_agent_paths(graph, top_k=10):
+            print(f"{score:.3f}  " + " -> ".join(path))
+    elif args.command == "attack":
+        print(json.dumps(run_attackers(graph, AGENTS, "resource:prod-data",
+                                       seeds=10), indent=2))
+    elif args.command == "harden":
+        result = greedy_harden(graph, manifests)
+        print(fix_preview(result))
+        print(f"Exact optimum removals: {len(exact_harden(graph, manifests).removed_edges)}")
+    elif args.command == "detect":
+        hardened = apply_removals(graph, greedy_harden(graph, manifests).removed_edges)
+        print("before", evaluate(PurposeDetector(graph, manifests), manifests))
+        print("after ", evaluate(PurposeDetector(hardened, manifests), manifests))
+    elif args.command == "export":
+        print(findings_sarif(graph) if args.format == "sarif" else findings_json(graph))
+    elif args.command == "policy":
+        result = greedy_harden(graph, manifests)
+        print(opa_policy(result))
+        print(network_policy(result))
+        print(terraform_notes(result))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
