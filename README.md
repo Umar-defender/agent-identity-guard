@@ -8,19 +8,28 @@ purpose-violating agent actions, and re-tests the result.
 
 Flow: **Map → Rank → Attack → Harden → Enforce → Re-test**
 
-> Status: G0 setup and research. This is a reproducible research prototype, not a
+ > Status: G0-G5 core built (map, rank, attack, harden, enforce, re-test). This is a reproducible research prototype, not a
 > certified product. Attacks are simulations in our own lab. Secret metadata only,
 > never secret values.
 
 ## Quick start
 
-Coming in G1. See [docs/ROADMAP.md](docs/ROADMAP.md) for the full step-by-step plan
-and [PROJECT_STATE.md](PROJECT_STATE.md) for current status.
+```bash
+pip install -r requirements-dev.txt
+make check       # ruff, mypy strict, pytest (27 tests)
+make reproduce   # regenerate experiments/results.json
+streamlit run app.py   # live demo dashboard, fake lab data only
+```
+
+Headline lab result: 3 permission removals (proven minimal by exact search)
+take dangerous paths 17 -> 0 and cheapest-attacker success 100% -> 0%, while
+agent task success stays 100%. See [docs/ROADMAP.md](docs/ROADMAP.md) and
+[PROJECT_STATE.md](PROJECT_STATE.md).
 
 ## Live demo
 
-Planned: a public Streamlit dashboard on a free platform, using fake lab data only,
-so anyone with the link can explore the graph and run simulated attackers safely.
+Streamlit dashboard in `app.py`, fake lab data only. Deploy free on Streamlit
+Community Cloud following [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Licence
 
