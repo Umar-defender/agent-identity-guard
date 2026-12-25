@@ -2,7 +2,7 @@
 
 - **Repository name (planned):** `agent-identity-guard` (private)
 - **Current phase:** G0 — Setup and research (weeks 1–2)
-- **Last step:** Step 0.5 — Tools installed and pinned (2026-12-25); containers cannot run in this VM (tested); ci.yml and step 0.3 tracker sheet still pending Umar/Sheets
+- **Last step:** Step 0.5 — Tools installed and pinned (2026-12-25); containers cannot run in this VM (tested); ci.yml still pending Umar; Project Tracker sheet created
 - **Status:** Google Docs reconnected on Umar's chosen account and Project Book recreated there; GitHub connected as Umar-defender (private repo created by Umar, first skeleton commit pushed and verified); roadmap written before building; Google Drive connected (same account as Docs), FYP folder created; Google Sheets still pending. No feature code written. No feature code written.
 
 - **Deadline:** 2 to 3 months from 2026-12-25 (12-week compressed plan, core by week 10)
