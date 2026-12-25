@@ -1,12 +1,14 @@
-Tool,Version,Purpose,Install command
-git,2.43.0,Version control,present
-Python,3.12.3,Main language,present
-GNU Make,4.3,Reproduce commands,present
-Node,v24.22.1,Dashboard tooling if needed,present
-Docker,not installed,Containers/lab,step 0.5
-kubectl,not installed,Kubernetes CLI,step 0.5
-kind,not installed,Local Kubernetes,step 0.5
-Terraform,not installed,Hardening as code,step 0.5
-OPA,not installed,Policy enforcement,step 0.5
-Trivy,not installed,Dependency/image scan,step 0.5
-gitleaks,not installed,Secret scanning,step 0.5
+Tool,Maps,Graph,Agents,Simulates,Hardens,Runtime,Licence,URL
+BloodHound CE + OpenGraph,AD/Entra/custom,Yes,Via extensions,No,No,No,Apache-2.0,https://bloodhound.specterops.io/analyze-data/explore/search
+BloodHound Entra Agents,Entra agents/MCP,Yes,Yes,No,Guidance,No,Commercial,https://www.specterops.io/blog/introducing-attack-path-management-for-entra-agents-in-bloodhound-enterprise
+KubeHound,Kubernetes RBAC,Yes,No,No,No,No,Apache-2.0,https://github.com/DataDog/KubeHound
+PMapper,AWS IAM,Yes,No,Authz only,No,No,AGPL-3.0,https://pypi.org/project/principalmapper/
+Cartography,30+ platforms,Yes,No purpose,No,No,No,Apache-2.0,https://github.com/cartography-cncf/cartography/tree/0.116.1
+Cloudsplaining,AWS IAM policies,No,No,No,Report,No,BSD-3,https://github.com/salesforce/cloudsplaining
+IAM Access Analyzer,AWS access,No,No,Reasoning,Policy gen,Monitoring,AWS service,https://aws.amazon.com/iam/access-analyzer/features
+Zscaler AI Access Graph,Agents to data,Yes,Yes,Vendor claim,Vendor claim,Platform,Commercial,https://www.zscaler.com/products-and-solutions/ai-access-graph
+CyberBattleSim,Abstract network,Partial,No,RL attacker,In-sim,No,MIT,https://github.com/microsoft/CyberBattleSim
+CybORG,Host networks,Partial,No,Red/blue,In-sim,No,MIT,https://github.com/cage-challenge/CybORG
+Cilium/Tetragon,K8s workloads,No,No,No,Enforce,Block,Apache-2.0,https://docs.cilium.io/en/v1.19/overview/intro/
+Falco,Runtime events,No,No,No,No,Alert,Apache-2.0,https://falco.org/docs/
+OPA Gatekeeper,K8s admission,No,No,No,Prevent,Admission,Apache-2.0,https://www.openpolicyagent.org/docs/kubernetes

@@ -1,1 +1,13 @@
-Source,Identifier/link,Read fully or abstract only,Key idea,Gap vs our work,Verified date
+Source,Type,Year,Read level,Relation to project,URL
+CloudLens,Paper,2024,Abstract,Cloud identity graph + attack paths,https://arxiv.org/abs/2402.10985
+Progent,Paper,2025,Abstract,"Agent privilege control, attack vs utility",https://arxiv.org/abs/2504.11703
+Aethelgard,Paper,2026,Abstract,Learned capability governance,https://arxiv.org/abs/2604.11839
+SoK Agentic AI Attack Surface,Paper,2026,Abstract,Threat taxonomy + metrics,https://arxiv.org/abs/2603.22928
+RL Dynamic Active Directory,Paper,2024,Abstract,Identity graph RL + edge blocking,https://arxiv.org/abs/2406.19596v1
+KuTIE K8s topology patches,Paper,2026,Abstract,Topology-aware remediation,https://arxiv.org/abs/2607.25995
+PIGNN,Paper,2025,Abstract,GNN attack-path ranking,https://www.mdpi.com/2624-800X/5/2/15
+Toward Agentic IAM,Paper,2025,Abstract,Agent least-privilege optimisation,https://dl.acm.org/doi/10.1145/3773276.3776564
+OWASP Agentic Top 10,Guidance,2026,Summary,Identity/privilege abuse risks,https://genai.owasp.org/top-10-for-agentic-applications-2026/
+CSA MAESTRO,Guidance,2025,Summary,Threat modelling framework,https://cloudsecurityalliance.org/blog/2026/12/09/maestro-is-now-the-de-facto-industry-standard-for-agentic-ai-threat-modeling
+CSA Agents in the Wire,Guidance,2026,Summary,Agents as insider threats,https://labs.cloudsecurityalliance.org/research/ai-agent-insider-threat-autonomous-compromise-v1-csa-styled/
+MITRE ATLAS,Guidance,2026,Summary,AI tactics/techniques naming,https://atlas.mitre.org/
