@@ -1,12 +1,12 @@
 # Project State — Agent Identity-Chain System
 
-- **Repository name (planned):** `agent-identity-guard` (private)
-- **Current phase:** G0 — Setup and research (weeks 1–2)
-- **Last step:** G3 hardening complete - 3 removals, attack 0%, tasks 100% (2026-12-25)
-- **Status:** Google Docs reconnected on Umar's chosen account and Project Book recreated there; GitHub connected as Umar-defender (private repo created by Umar, first skeleton commit pushed and verified); roadmap written before building; Google Drive connected (same account as Docs), FYP folder created; Google Sheets still pending. No feature code written. No feature code written.
+- **Repository:** `agent-identity-guard` (private) — https://github.com/Umar-defender/agent-identity-guard
+- **Current phase:** v0.9.0 prototype complete (2026-12-25); deployment and final checks remain
+- **Last step:** CLI, JSON/SARIF export, OPA/NetworkPolicy/Terraform previews, RQ1 ablation, sensitivity analysis, report/slides/viva drafts (commit 21c315e, 30 tests pass)
+- **Status:** Map → Rank → Attack → Harden → Enforce → Re-test loop built and tested in a simulated lab with fake data only. Unified graph finds 6/6 planted chains (single views 0/6); 3 minimal removals take dangerous paths 17 → 0, cheapest attacker 100% → 0%, agent task success stays 100%, detector recall 100%.
 
 - **Deadline:** 2 to 3 months from 2026-12-25 (12-week compressed plan, core by week 10)
-- **Live demo:** public link on a free platform (Streamlit Community Cloud plan, fake lab data only)
+- **Live demo:** Streamlit dashboard built and tested locally (AppTest clean); public deploy on share.streamlit.io pending Umar's sign-in (fake lab data only)
 
 ## Mission in one line
 Map → Rank → Attack → Harden → Enforce → Re-test: a research prototype that graphs cloud, Kubernetes and AI-agent identities/permissions, ranks dangerous paths, simulates attackers, hardens with the smallest safe changes, and detects purpose-violating agent actions.
@@ -14,31 +14,31 @@ Map → Rank → Attack → Harden → Enforce → Re-test: a research prototype
 ## Access checked 2026-12-25
 | Service | Status | Next action |
 |---|---|---|
-| GitHub | Connected as Umar-defender | Private repo created; push and verify first commit |
-| Google Docs | Connected (new account) 2026-12-25 | Project Book recreated with G0 / Step 0.1 chapter |
-| Google Sheets | Not connected | User connects; then create "Project Tracker" |
+| GitHub | Connected as Umar-defender, All repositories | Umar confirms Actions tab is green |
+| Google Docs | Connected (Umar's chosen account) | Project Book kept in sync |
+| Google Drive | Connected, FYP folder created | Holds Project Book, ROADMAP.md, PROJECT_STATE.md |
+| Google Sheets | Connected 2026-12-25 | Project Tracker (10 tabs) created in Drive FYP folder |
 
-Local fallback until then: `docs/PROJECT_BOOK.md` and `docs/tracker/*.csv`
-(import each CSV as a tab in Google Sheets; import the Markdown into Google Docs).
-
-## Local tools checked 2026-12-25
-- Present: git 2.43.0, Python 3.12.3, pip 24.0, GNU Make 4.3, Node v24.22.1
-- Not installed yet: Docker, kubectl, kind, Terraform, Helm, OPA, Cilium, Trivy, gitleaks
-  (install/pin in step 0.5; do not assume Docker/kind can run in this VM until tested)
+## Local tools
+Pinned in step 0.5 (kubectl v1.31.0, kind v0.24.0, Terraform v1.9.8, Helm v3.16.2, OPA v0.68.0, gitleaks v8.21.2, Trivy v0.76.2; see `docs/TOOLS.md`). Containers cannot run in Muse's VM, so kind/LocalStack run on Umar's laptop or CI; the lab works from config files + simulator here.
 
 ## Roadmap
-- `docs/ROADMAP.md` written 2026-12-25 before building; summary added to Project Book. Custom project skill saved at `~/workspace/custom-skills/agent_identity_guard/` (no ready-made domain skill found; not downloading untrusted skills).
+`docs/ROADMAP.md` written 2026-12-25 before building; gates G0–G5 toward v1.0.0 reproducible research prototype (not a certified product).
 
-## Open tasks
-- [ ] User selects GitHub repositories and connects Google Sheets (Google Docs connected 2026-12-25)
-- [ ] Ask for / receive project guide (if any)
-- [x] 0.2 Private repo `agent-identity-guard` created by Umar (GitHub App cannot create repos); skeleton pushed as first commit
-- [ ] 0.3 Project Book (Doc) created; create Project Tracker (Sheet) and record link here
-- [ ] Save full master prompt as `docs/MASTER_PROMPT.md`
-- [ ] 0.4 CI, pre-commit, secret scanning
-- [ ] 0.5 Install and pin tools
-- [ ] 0.6 Literature review (verify every identifier; record abstract vs full read)
-- [ ] 0.7 Gap table, research questions, novelty statement — needs Umar's approval
+## Open tasks (only Umar can do these)
+- [ ] Deploy live demo: share.streamlit.io → sign in with GitHub → deploy `app.py` (make repo public or grant Streamlit access); send Muse the live link
+- [ ] Confirm GitHub Actions tab is green
+- [ ] Answer: is there a university project guide / report format?
+- [ ] Read `docs/REPORT.md` before submission
+- [ ] Full-text paper reads before final citations
+
+## Done
+- [x] G0 setup, research and novelty (open unified AWS+K8s+agent-purpose graph, closed loop, task-preserving hardening)
+- [x] G1 schema, lab (5 fake agents, chains A–F), collectors, graph (50 nodes / 61 edges), rule ranking
+- [x] G2 attackers, generator, ML ranker (ties rules at precision@10 0.64 on unseen environments — reported honestly)
+- [x] G3 hardening (greedy = exact = 3 removals, proven minimal)
+- [x] G4 detector (recall 100%, false positives 10% → 0% after hardening)
+- [x] Live-demo dashboard, `make reproduce`, CLI, exports, policy previews, report/slides/viva drafts, v0.9.0
 
 ## Decisions
 - Follow Master Build Prompt v2 (December 2026): one small step at a time, stop at gates, simple English with analogy first.
@@ -47,6 +47,6 @@ Local fallback until then: `docs/PROJECT_BOOK.md` and `docs/tracker/*.csv`
 
 ## Links
 - GitHub repo: https://github.com/Umar-defender/agent-identity-guard (private)
-- Project Book: https://docs.google.com/document/d/1NYtZ8W6PMMKtqt3-uajO41ZzC_UqaEveZbb_yFs6Db4/edit (local mirror: `docs/PROJECT_BOOK.md`; earlier copy in previous account is superseded)
-- Drive folder: https://drive.google.com/drive/folders/1u62VFs_ZuPz2bQCHc1hzqUcvANlxul0W (contains Project Book, ROADMAP.md, PROJECT_STATE.md)
-- Project Tracker: _pending connection_ (local: `docs/tracker/`)
+- Project Book: https://docs.google.com/document/d/1NYtZ8W6PMMKtqt3-uajO41ZzC_UqaEveZbb_yFs6Db4/edit (local mirror: `docs/PROJECT_BOOK.md`)
+- Drive folder: https://drive.google.com/drive/folders/1u62VFs_ZuPz2bQCHc1hzqUcvANlxul0W
+- Project Tracker: https://docs.google.com/spreadsheets/d/1zFmXClkjUwBjbT9Q8MAGNP2CZRSMnFcNDLmR99C9mBg/edit

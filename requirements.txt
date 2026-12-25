@@ -1,5 +1,4 @@
 streamlit>=1.40
 pydantic>=2.0
 PyYAML>=6.0
-networkx>=3.7
-scikit-learn>=1.10
+networkx>=3.2
