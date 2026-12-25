@@ -13,11 +13,11 @@ Step,Gate,Task,Check,Status
 1.5,G1,"AWS, Kubernetes and agent collectors (one per step)",Output holds no secret values,"Done - aws/k8s/agent collectors, no secret values"
 1.6,G1,Build graph and load Neo4j,Edges match ground truth,Done - NetworkX graph 50 nodes 61 edges (Neo4j export later)
 1.7,G1,Find paths and score by rules,All six chains appear,"Done - all six chains found, rule ranking works"
-1.8,G1,Compare with existing tools; simple graph page,Results in Experiments tab,Not started
-2.1,G2,Build simulator environment,Fixed seeds repeat results,Not started
-2.2,G2,"Random, greedy, cheapest-path, explorer attackers",Success and step counts recorded,Not started
-2.3,G2,Generate many varied lab graphs,Samples look realistic,Not started
-2.4,G2,Labels and features,Train/test graphs separate; justify path interactions,Not started
+1.8,G1,Compare with existing tools; simple graph page,Results in Experiments tab,Done - COMPARISON.md + graph.html page
+2.1,G2,Build simulator environment,Fixed seeds repeat results,Done - simulator on graph
+2.2,G2,"Random, greedy, cheapest-path, explorer attackers",Success and step counts recorded,Done - random/greedy/cheapest/explorer
+2.3,G2,Generate many varied lab graphs,Samples look realistic,Done - synthetic environment generator
+2.4,G2,Labels and features,Train/test graphs separate; justify path interactions,Done first run - ML ties rules precision@10=0.64
 2.5,G2,"Train gradient boosting, compare with rules",Results on unseen graphs,Not started
 2.6,G2,Time-box learning attacker (and GNN if possible),"Result recorded, good or bad",Not started
 3.1,G3,Build task checker,Breaking a needed permission is detected,Not started

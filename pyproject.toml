@@ -9,7 +9,7 @@ description = "Agent Identity-Chain System: unified cloud, Kubernetes and AI-age
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Apache-2.0" }
-dependencies = ["pydantic>=2.14", "pyyaml>=6.0", "networkx>=3.7"]
+dependencies = ["pydantic>=2.14", "pyyaml>=6.0", "networkx>=3.7", "scikit-learn>=1.10"]
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff", "mypy", "pre-commit"]
