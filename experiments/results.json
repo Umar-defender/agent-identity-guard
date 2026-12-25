@@ -1,0 +1,106 @@
+{
+  "graph": {
+    "nodes": 50,
+    "edges": 61
+  },
+  "attackers_before": {
+    "random": {
+      "success_rate": 0.5,
+      "mean_steps": 3.56,
+      "runs": 50.0
+    },
+    "greedy": {
+      "success_rate": 0.8,
+      "mean_steps": 3.6,
+      "runs": 50.0
+    },
+    "cheapest": {
+      "success_rate": 1.0,
+      "mean_steps": 4.0,
+      "runs": 50.0
+    },
+    "explorer": {
+      "success_rate": 0.36,
+      "mean_steps": 3.36,
+      "runs": 50.0
+    }
+  },
+  "attackers_after_hardening": {
+    "random": {
+      "success_rate": 0.0,
+      "mean_steps": 2.56,
+      "runs": 50.0
+    },
+    "greedy": {
+      "success_rate": 0.0,
+      "mean_steps": 2.0,
+      "runs": 50.0
+    },
+    "cheapest": {
+      "success_rate": 0.0,
+      "mean_steps": 0.0,
+      "runs": 50.0
+    },
+    "explorer": {
+      "success_rate": 0.0,
+      "mean_steps": 2.64,
+      "runs": 50.0
+    }
+  },
+  "hardening": {
+    "greedy_removals": [
+      [
+        "secret:platform-key",
+        "role:platform-shared"
+      ],
+      [
+        "secret:db-password",
+        "role:db-admin"
+      ],
+      [
+        "tool:deploy_staging",
+        "secret:deploy-key"
+      ]
+    ],
+    "exact_removals": [
+      [
+        "secret:platform-key",
+        "role:platform-shared"
+      ],
+      [
+        "secret:db-password",
+        "role:db-admin"
+      ],
+      [
+        "tool:deploy_staging",
+        "secret:deploy-key"
+      ]
+    ],
+    "dangerous_paths_before": 17,
+    "dangerous_paths_after": 0,
+    "task_success_rate": 1.0,
+    "random_baseline_paths_left": 10,
+    "wildcard_baseline_paths_left": 13
+  },
+  "detector_before": {
+    "false_positive_rate": 0.1,
+    "attack_recall": 1.0,
+    "adaptive_flagged_rate": 0.1,
+    "normal_actions": 10.0,
+    "attack_actions": 6.0
+  },
+  "detector_after": {
+    "false_positive_rate": 0.0,
+    "attack_recall": 1.0,
+    "adaptive_flagged_rate": 0.0,
+    "normal_actions": 10.0,
+    "attack_actions": 6.0
+  },
+  "ranker": {
+    "rule_precision_at_k": 0.64,
+    "ml_precision_at_k": 0.64,
+    "k": 10.0,
+    "train_envs": 40.0,
+    "test_envs": 20.0
+  }
+}

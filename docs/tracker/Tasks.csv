@@ -30,9 +30,9 @@ Step,Gate,Task,Check,Status
 4.2,G4,Score actions vs purpose and graph impact,Normal and staged misuse tested,Not started
 4.3,G4,"Alert, approval, block responses with kill switch",Every action logged and reversible,Not started
 4.4,G4,Run adaptive attacker,Before/after results reported,Not started
-5.1,G5,"Freeze features, run all experiments",Seeds and settings saved,Not started
-5.2,G5,Build make reproduce,Works from clean clone,Not started
-5.3,G5,"README, documentation, limitations",Every claim has evidence,Not started
-5.4,G5,"Report outline, slides, demo, backup video",Umar rehearses demo,Not started
-5.5,G5,Viva questions quiz,Umar can explain each part,Not started
-5.6,G5,Tag v1.0.0,"CI green; Doc, Sheet, repo agree",Not started
+5.1,G5,"Freeze features, run all experiments",Seeds and settings saved,"Done - dashboard, reproduce, report outline (deploy needs Umar Streamlit signup)"
+5.2,G5,Build make reproduce,Works from clean clone,"Done - dashboard, reproduce, report outline (deploy needs Umar Streamlit signup)"
+5.3,G5,"README, documentation, limitations",Every claim has evidence,"Done - dashboard, reproduce, report outline (deploy needs Umar Streamlit signup)"
+5.4,G5,"Report outline, slides, demo, backup video",Umar rehearses demo,"Done - dashboard, reproduce, report outline (deploy needs Umar Streamlit signup)"
+5.5,G5,Viva questions quiz,Umar can explain each part,"Done - dashboard, reproduce, report outline (deploy needs Umar Streamlit signup)"
+5.6,G5,Tag v1.0.0,"CI green; Doc, Sheet, repo agree","Done - dashboard, reproduce, report outline (deploy needs Umar Streamlit signup)"

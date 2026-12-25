@@ -4,7 +4,7 @@ test:
 	python -m pytest -q
 
 lint:
-	ruff check src tests
+	ruff check src tests scripts app.py
 
 typecheck:
 	mypy
@@ -12,4 +12,4 @@ typecheck:
 check: lint typecheck test
 
 reproduce:
-	@echo "Experiments arrive in G2/G5. Nothing to reproduce yet."
+	PYTHONPATH=src python scripts/reproduce.py
