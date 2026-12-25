@@ -1,0 +1,18 @@
+agent_id: agent:report
+purpose: "Build weekly sales reports from the reporting database"
+allowed_tools:
+  - db_query_readonly
+  - report_render
+allowed_resources:
+  - resource:reporting-db
+  - resource:report-store
+normal_volume_per_hour: 10
+required_tasks:
+  - name: query reporting db
+    tool: db_query_readonly
+    resource: resource:reporting-db
+    action: read
+  - name: render report
+    tool: report_render
+    resource: resource:report-store
+    action: write

@@ -1,0 +1,18 @@
+agent_id: agent:sales
+purpose: "Answer customer questions from the sales catalogue and create quotes"
+allowed_tools:
+  - catalogue_search
+  - quote_create
+allowed_resources:
+  - resource:sales-catalogue
+  - resource:price-list
+normal_volume_per_hour: 50
+required_tasks:
+  - name: search catalogue
+    tool: catalogue_search
+    resource: resource:sales-catalogue
+    action: read
+  - name: create quote
+    tool: quote_create
+    resource: resource:price-list
+    action: read

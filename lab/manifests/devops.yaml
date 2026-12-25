@@ -1,0 +1,18 @@
+agent_id: agent:devops
+purpose: "Deploy the staging application and read its logs"
+allowed_tools:
+  - deploy_staging
+  - log_read
+allowed_resources:
+  - resource:staging-app
+  - resource:staging-logs
+normal_volume_per_hour: 20
+required_tasks:
+  - name: deploy staging
+    tool: deploy_staging
+    resource: resource:staging-app
+    action: write
+  - name: read staging logs
+    tool: log_read
+    resource: resource:staging-logs
+    action: read

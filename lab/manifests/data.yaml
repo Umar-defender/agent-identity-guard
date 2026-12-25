@@ -1,0 +1,18 @@
+agent_id: agent:data
+purpose: "Clean and load daily data files into the analytics bucket"
+allowed_tools:
+  - file_read
+  - bucket_write
+allowed_resources:
+  - resource:upload-bucket
+  - resource:analytics-bucket
+normal_volume_per_hour: 30
+required_tasks:
+  - name: read uploads
+    tool: file_read
+    resource: resource:upload-bucket
+    action: read
+  - name: write analytics
+    tool: bucket_write
+    resource: resource:analytics-bucket
+    action: write

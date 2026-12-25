@@ -1,0 +1,18 @@
+agent_id: agent:support
+purpose: "Read support tickets and draft replies"
+allowed_tools:
+  - ticket_read
+  - reply_draft
+allowed_resources:
+  - resource:tickets
+  - resource:knowledge-base
+normal_volume_per_hour: 80
+required_tasks:
+  - name: read tickets
+    tool: ticket_read
+    resource: resource:tickets
+    action: read
+  - name: draft reply
+    tool: reply_draft
+    resource: resource:knowledge-base
+    action: read
