@@ -26,6 +26,9 @@ Note on Trivy: older release files were no longer downloadable and there was a
 its published checksum before installing. Lesson for the project: a security
 tool is also supply chain; verify what you install.
 
-Docker: no Docker socket in Muse's VM. Container runtime test (podman) result is
-recorded in PROJECT_STATE.md. If containers cannot run here, the lab uses
-configuration files and the graph simulator, and kind runs on Umar's laptop or CI.
+Docker/containers: tested 2026-12-25. No Docker socket in Muse's VM; podman
+4.9.3 installs but containers cannot start (fuse device missing, then OCI
+permission denied). Conclusion: kind/LocalStack cannot run in this VM. The lab
+therefore works from configuration files and the graph simulator here, and kind
+runs on Umar's laptop or in GitHub Actions CI when a live cluster is needed.
+This does not block the core project, which is graph analysis and simulation.
