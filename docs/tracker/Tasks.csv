@@ -5,8 +5,8 @@ Step,Gate,Task,Check,Status
 0.4,G0,"Add CI, pre-commit and secret scanning",An empty test passes,Done - ci.yml added by Umar; Actions check pending
 0.5,G0,Install and pin tools,Every version command works,Done - tools pinned; containers cannot run in VM
 0.6,G0,Read sources and fill Literature tab,Each entry shows how much was read,Done - related work + gap draft in docs/research/
-0.7,G0,"Gap table, research questions, novelty statement",Umar approves them,Draft ready - awaiting Umar approval
-1.1,G1,Define node and edge schema,Invalid data is rejected,Not started
+0.7,G0,"Gap table, research questions, novelty statement",Umar approves them,Done - approved by Umar 2026-12-25
+1.1,G1,Define node and edge schema,Invalid data is rejected,Done - schema + 6 tests pass
 1.2,G1,Build local lab with kind and LocalStack,One command creates and destroys it,Not started
 1.3,G1,"Five agents, mock tools, purpose manifests",Every required task works,Not started
 1.4,G1,Plant chains A-F and safe controls,"Confirmed by configuration, listed in ground truth",Not started
