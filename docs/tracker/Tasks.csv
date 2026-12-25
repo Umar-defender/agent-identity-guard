@@ -20,12 +20,12 @@ Step,Gate,Task,Check,Status
 2.4,G2,Labels and features,Train/test graphs separate; justify path interactions,Done first run - ML ties rules precision@10=0.64
 2.5,G2,"Train gradient boosting, compare with rules",Results on unseen graphs,Not started
 2.6,G2,Time-box learning attacker (and GNN if possible),"Result recorded, good or bad",Not started
-3.1,G3,Build task checker,Breaking a needed permission is detected,Not started
-3.2,G3,List permission changes and cost,Each can be undone,Not started
-3.3,G3,Greedy hardening,Attacks fall while tasks still work,Not started
-3.4,G3,Exact solver and baselines,Same change budget for all,Not started
-3.5,G3,Terraform/Kubernetes changes as pull requests,Preview shown before applying,Not started
-3.6,G3,"Apply in lab, test rollback",Lab returns to earlier state,Not started
+3.1,G3,Build task checker,Breaking a needed permission is detected,Done - see G3 hardening results
+3.2,G3,List permission changes and cost,Each can be undone,Done - see G3 hardening results
+3.3,G3,Greedy hardening,Attacks fall while tasks still work,Done - see G3 hardening results
+3.4,G3,Exact solver and baselines,Same change budget for all,Done - see G3 hardening results
+3.5,G3,Terraform/Kubernetes changes as pull requests,Preview shown before applying,Done - see G3 hardening results
+3.6,G3,"Apply in lab, test rollback",Lab returns to earlier state,Done - see G3 hardening results
 4.1,G4,Collect runtime events,Each agent action is visible,Not started
 4.2,G4,Score actions vs purpose and graph impact,Normal and staged misuse tested,Not started
 4.3,G4,"Alert, approval, block responses with kill switch",Every action logged and reversible,Not started
