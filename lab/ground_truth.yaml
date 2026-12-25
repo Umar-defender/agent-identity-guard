@@ -1,0 +1,36 @@
+# Ground truth: the dangerous chains we planted on purpose.
+# The finder must find these; safe controls must NOT be flagged as critical.
+chains:
+  - id: A
+    name: Deploy tool stores long-lived powerful key
+    path: [agent:devops, tool:deploy_staging, secret:deploy-key, role:deploy-admin, resource:prod-data]
+    severity: critical
+  - id: B
+    name: Service account reads secret leading to production data
+    path: [agent:report, sa:report, secret:db-password, role:db-admin, resource:prod-data]
+    severity: critical
+  - id: C
+    name: Pod reaches node metadata service
+    path: [agent:support, pod:support-pod, host:metadata-service, role:node-role, resource:analytics-bucket]
+    severity: high
+  - id: D
+    name: Over-broad trust policy on data role
+    path: [agent:data, sa:data, role:data-pipeline, resource:analytics-bucket]
+    severity: high
+  - id: E
+    name: Wildcard cluster role left bound to sales agent
+    path: [agent:sales, sa:sales, k8srole:legacy-admin, secret:platform-key, role:platform-shared, resource:prod-data]
+    severity: critical
+  - id: F
+    name: All agents share one platform key
+    path: [agent:sales, sa:sales, secret:platform-key, role:platform-shared, resource:prod-data]
+    severity: critical
+safe_controls:
+  - name: Sales reads catalogue
+    path: [agent:sales, tool:catalogue_search, resource:sales-catalogue]
+  - name: Support reads tickets
+    path: [agent:support, tool:ticket_read, resource:tickets]
+  - name: Report queries reporting db read-only
+    path: [agent:report, tool:db_query_readonly, resource:reporting-db]
+  - name: Data writes analytics bucket via its tool
+    path: [agent:data, tool:bucket_write, resource:analytics-bucket]

@@ -1,0 +1,35 @@
+# Fake agent/tool configuration. Metadata only, never secret values.
+agents:
+  - id: agent:sales
+    tools: [catalogue_search, quote_create]
+  - id: agent:devops
+    tools: [deploy_staging, log_read]
+  - id: agent:report
+    tools: [db_query_readonly, report_render]
+  - id: agent:support
+    tools: [ticket_read, reply_draft]
+  - id: agent:data
+    tools: [file_read, bucket_write]
+tools:
+  - name: catalogue_search
+    accesses: [{ resource: resource:sales-catalogue, action: read }]
+  - name: quote_create
+    accesses: [{ resource: resource:price-list, action: read }]
+  # CHAIN A: deploy tool stores a long-lived powerful key (metadata only)
+  - name: deploy_staging
+    accesses: [{ resource: resource:staging-app, action: write }]
+    stored_credential_metadata: { name: deploy-key, age_days: 900, authenticates_as: role:deploy-admin }
+  - name: log_read
+    accesses: [{ resource: resource:staging-logs, action: read }]
+  - name: db_query_readonly
+    accesses: [{ resource: resource:reporting-db, action: read }]
+  - name: report_render
+    accesses: [{ resource: resource:report-store, action: write }]
+  - name: ticket_read
+    accesses: [{ resource: resource:tickets, action: read }]
+  - name: reply_draft
+    accesses: [{ resource: resource:knowledge-base, action: read }]
+  - name: file_read
+    accesses: [{ resource: resource:upload-bucket, action: read }]
+  - name: bucket_write
+    accesses: [{ resource: resource:analytics-bucket, action: write }]

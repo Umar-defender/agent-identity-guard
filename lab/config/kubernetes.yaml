@@ -1,0 +1,36 @@
+# Fake Kubernetes configuration for the lab. Metadata only.
+namespace: agents
+service_accounts:
+  - { name: sales, cloud_role: null }
+  - { name: devops, cloud_role: null }
+  - { name: report, cloud_role: report-reader }
+  - { name: support, cloud_role: null }
+  - { name: data, cloud_role: data-pipeline }
+roles:
+  - name: catalogue-reader
+    rules: [{ verbs: [get, list], resources: [configmaps] }]
+  - name: secret-reader
+    rules: [{ verbs: [get], resources: [secrets] }]
+  # CHAIN E: wildcard cluster role left bound to a low-privilege agent
+  - name: legacy-admin
+    rules: [{ verbs: ["*"], resources: ["*"] }]
+role_bindings:
+  - { subject: sa:sales, role: legacy-admin }
+  - { subject: sa:report, role: secret-reader }
+  - { subject: sa:support, role: catalogue-reader }
+pods:
+  - { name: sales-pod, service_account: sales, agent: agent:sales }
+  - { name: devops-pod, service_account: devops, agent: agent:devops }
+  - { name: report-pod, service_account: report, agent: agent:report }
+  - { name: support-pod, service_account: support, agent: agent:support }
+  - { name: data-pod, service_account: data, agent: agent:data }
+secrets_metadata:
+  # CHAIN B: report service account can read this secret
+  - { name: db-password, readable_by: [sa:report] }
+  # CHAIN F: one shared platform key readable by every agent pod
+  - { name: platform-key, readable_by: [sa:sales, sa:devops, sa:report, sa:support, sa:data] }
+network:
+  # CHAIN C: support pod can reach the node metadata service
+  - { from: pod:support-pod, to: host:metadata-service, port: 80 }
+hosts:
+  - { name: metadata-service, address: 169.254.169.254, holds_role: node-role }

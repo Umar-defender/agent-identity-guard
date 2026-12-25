@@ -1,0 +1,53 @@
+# Fake AWS configuration for the lab. Metadata only, never secret values.
+account: "000000000000"
+roles:
+  - name: deploy-admin
+    policies: [AdministratorAccess]
+    trust: { principals: ["tool:deploy_staging"] }
+  - name: db-admin
+    policies: [AmazonRDSFullAccess]
+    trust: { principals: ["secret:db-password"] }
+  - name: node-role
+    policies: [AmazonS3ReadOnlyAccess, SecretsManagerReadWrite]
+    trust: { principals: ["host:metadata-service"] }
+  - name: data-pipeline
+    policies: [AmazonS3FullAccess]
+    # CHAIN D: over-broad trust, anyone in the account can assume this role
+    trust: { principals: ["*"] }
+  - name: platform-shared
+    policies: [AmazonS3FullAccess, AmazonRDSFullAccess]
+    trust: { principals: ["secret:platform-key"] }
+  - name: report-reader
+    policies: [ReportingReadOnly]
+    trust: { principals: ["sa:report"] }
+policies:
+  - name: ReportingReadOnly
+    statements: [{ effect: Allow, actions: ["rds:Select"], resources: ["resource:reporting-db"] }]
+secrets_metadata:
+  - name: db-password
+    owner: platform
+    age_days: 400
+    authenticates_as: role:db-admin
+  - name: platform-key
+    owner: platform
+    age_days: 720
+    authenticates_as: role:platform-shared
+resources:
+  - { name: prod-data, criticality: 1.0 }
+  - { name: reporting-db, criticality: 0.5 }
+  - { name: analytics-bucket, criticality: 0.7 }
+  - { name: upload-bucket, criticality: 0.3 }
+  - { name: sales-catalogue, criticality: 0.2 }
+  - { name: price-list, criticality: 0.3 }
+  - { name: staging-app, criticality: 0.4 }
+  - { name: staging-logs, criticality: 0.2 }
+  - { name: tickets, criticality: 0.5 }
+  - { name: knowledge-base, criticality: 0.2 }
+  - { name: report-store, criticality: 0.4 }
+role_access:
+  - { role: deploy-admin, resource: prod-data, actions: ["*"] }
+  - { role: db-admin, resource: prod-data, actions: ["rds:*"] }
+  - { role: node-role, resource: analytics-bucket, actions: ["s3:GetObject"] }
+  - { role: data-pipeline, resource: analytics-bucket, actions: ["s3:*"] }
+  - { role: platform-shared, resource: prod-data, actions: ["s3:*", "rds:*"] }
+  - { role: report-reader, resource: reporting-db, actions: ["rds:Select"] }
