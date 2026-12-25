@@ -4,16 +4,14 @@ from __future__ import annotations
 
 import copy
 
-import networkx as nx
-
-from agent_identity_guard.graph import find_paths, path_exists
+from agent_identity_guard.graph import DiGraph, find_paths, path_exists
 from agent_identity_guard.hardening import dangerous_paths
 from agent_identity_guard.simulator import run_attackers
 
 AGENTS = [f"agent:{n}" for n in ["sales", "devops", "report", "support", "data"]]
 
 
-def view_ablation(graph: nx.DiGraph[str],
+def view_ablation(graph: DiGraph,
                   ground_truth_paths: list[list[str]]) -> dict[str, dict[str, float]]:
     """How many planted chains does each single-system view see? (RQ1)
 
@@ -25,7 +23,7 @@ def view_ablation(graph: nx.DiGraph[str],
                          ("k8s-only", "k8s-collector"),
                          ("agent-only", "agent-collector"),
                          ("unified", None)]:
-        view: nx.DiGraph[str] = nx.DiGraph()
+        view: DiGraph = DiGraph()
         view.add_nodes_from(graph.nodes(data=True))
         for a, b, data in graph.edges(data=True):
             if system is None or data.get("source_system") == system:
@@ -37,7 +35,7 @@ def view_ablation(graph: nx.DiGraph[str],
     return views
 
 
-def probability_sensitivity(graph: nx.DiGraph[str],
+def probability_sensitivity(graph: DiGraph,
                             scales: tuple[float, ...] = (0.5, 0.8, 1.0)) -> dict[str, float]:
     """Cheapest-attacker success when every door probability is scaled."""
     out: dict[str, float] = {}
@@ -50,6 +48,6 @@ def probability_sensitivity(graph: nx.DiGraph[str],
     return out
 
 
-def agent_reachability(graph: nx.DiGraph[str],
+def agent_reachability(graph: DiGraph,
                        target: str = "resource:prod-data") -> dict[str, int]:
     return {agent: len(find_paths(graph, agent, target)) for agent in AGENTS}

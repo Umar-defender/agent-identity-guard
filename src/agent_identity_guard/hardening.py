@@ -10,9 +10,7 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass
 
-import networkx as nx
-
-from agent_identity_guard.graph import SENSITIVE_EDGES, find_paths
+from agent_identity_guard.graph import SENSITIVE_EDGES, DiGraph, find_paths
 from agent_identity_guard.schema import AgentPurposeManifest, EdgeType, NodeType
 
 Edge = tuple[str, str]
@@ -36,7 +34,7 @@ def required_task_edges(manifests: list[AgentPurposeManifest]) -> set[Edge]:
     return edges
 
 
-def task_success(graph: nx.DiGraph[str],
+def task_success(graph: DiGraph,
                  manifests: list[AgentPurposeManifest]) -> float:
     total = ok = 0
     for manifest in manifests:
@@ -48,7 +46,7 @@ def task_success(graph: nx.DiGraph[str],
     return ok / total if total else 1.0
 
 
-def dangerous_paths(graph: nx.DiGraph[str], criticality: float = 0.8) -> list[list[str]]:
+def dangerous_paths(graph: DiGraph, criticality: float = 0.8) -> list[list[str]]:
     agents = [n for n, d in graph.nodes(data=True) if d["type"] == NodeType.AGENT.value]
     targets = [n for n, d in graph.nodes(data=True)
                if d["type"] == NodeType.RESOURCE.value
@@ -63,7 +61,7 @@ def dangerous_paths(graph: nx.DiGraph[str], criticality: float = 0.8) -> list[li
     return paths
 
 
-def candidate_edges(graph: nx.DiGraph[str], paths: list[list[str]],
+def candidate_edges(graph: DiGraph, paths: list[list[str]],
                     protected: set[Edge]) -> list[Edge]:
     candidates: set[Edge] = set()
     for path in paths:
@@ -73,13 +71,13 @@ def candidate_edges(graph: nx.DiGraph[str], paths: list[list[str]],
     return sorted(candidates)
 
 
-def apply_removals(graph: nx.DiGraph[str], removed: list[Edge]) -> nx.DiGraph[str]:
+def apply_removals(graph: DiGraph, removed: list[Edge]) -> DiGraph:
     hardened = graph.copy()
     hardened.remove_edges_from([e for e in removed if hardened.has_edge(*e)])
     return hardened
 
 
-def _result(method: str, graph: nx.DiGraph[str], removed: list[Edge],
+def _result(method: str, graph: DiGraph, removed: list[Edge],
             manifests: list[AgentPurposeManifest]) -> HardeningResult:
     before = len(dangerous_paths(graph))
     hardened = apply_removals(graph, removed)
@@ -88,7 +86,7 @@ def _result(method: str, graph: nx.DiGraph[str], removed: list[Edge],
                            task_success(hardened, manifests))
 
 
-def greedy_harden(graph: nx.DiGraph[str],
+def greedy_harden(graph: DiGraph,
                   manifests: list[AgentPurposeManifest]) -> HardeningResult:
     protected = required_task_edges(manifests)
     removed: list[Edge] = []
@@ -107,7 +105,7 @@ def greedy_harden(graph: nx.DiGraph[str],
     return _result("greedy", graph, removed, manifests)
 
 
-def exact_harden(graph: nx.DiGraph[str],
+def exact_harden(graph: DiGraph,
                  manifests: list[AgentPurposeManifest],
                  max_candidates: int = 60) -> HardeningResult:
     """Exact smallest removal set via branch-and-bound hitting-set search."""
@@ -138,7 +136,7 @@ def exact_harden(graph: nx.DiGraph[str],
     return _result("exact", graph, best, manifests)
 
 
-def random_baseline(graph: nx.DiGraph[str],
+def random_baseline(graph: DiGraph,
                     manifests: list[AgentPurposeManifest],
                     budget: int, seed: int = 0) -> HardeningResult:
     protected = required_task_edges(manifests)
@@ -148,7 +146,7 @@ def random_baseline(graph: nx.DiGraph[str],
     return _result("random", graph, removed, manifests)
 
 
-def wildcard_baseline(graph: nx.DiGraph[str],
+def wildcard_baseline(graph: DiGraph,
                       manifests: list[AgentPurposeManifest]) -> HardeningResult:
     """Remove only wildcard-role bindings, a common real-world first fix."""
     removed = [(a, b) for a, b, d in graph.edges(data=True)

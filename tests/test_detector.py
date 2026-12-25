@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import networkx as nx
-
 from agent_identity_guard.collectors import collect_all
 from agent_identity_guard.detector import (
     AgentAction,
@@ -13,7 +11,7 @@ from agent_identity_guard.detector import (
     Response,
     evaluate,
 )
-from agent_identity_guard.graph import build_graph
+from agent_identity_guard.graph import DiGraph, build_graph
 from agent_identity_guard.hardening import apply_removals, greedy_harden
 from agent_identity_guard.lab import load_manifests
 from agent_identity_guard.schema import AgentPurposeManifest
@@ -21,7 +19,7 @@ from agent_identity_guard.schema import AgentPurposeManifest
 LAB = Path(__file__).resolve().parents[1] / "lab"
 
 
-def detector_and_manifests() -> tuple[PurposeDetector, list[AgentPurposeManifest], nx.DiGraph[str]]:
+def detector_and_manifests() -> tuple[PurposeDetector, list[AgentPurposeManifest], DiGraph]:
     graph = build_graph(collect_all(LAB / "config"))
     manifests = load_manifests(LAB / "manifests")
     return PurposeDetector(graph, manifests), manifests, graph

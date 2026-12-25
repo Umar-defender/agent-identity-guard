@@ -5,19 +5,17 @@ from __future__ import annotations
 import json
 from typing import Any
 
-import networkx as nx
-
-from agent_identity_guard.graph import rank_agent_paths
+from agent_identity_guard.graph import DiGraph, rank_agent_paths
 
 
-def findings_json(graph: nx.DiGraph[str], top_k: int = 20) -> str:
+def findings_json(graph: DiGraph, top_k: int = 20) -> str:
     findings = [{"score": round(score, 4), "path": path,
                  "target": path[-1], "length": len(path)}
                 for score, path in rank_agent_paths(graph, top_k=top_k)]
     return json.dumps({"findings": findings}, indent=2)
 
 
-def findings_sarif(graph: nx.DiGraph[str], top_k: int = 20) -> str:
+def findings_sarif(graph: DiGraph, top_k: int = 20) -> str:
     results: list[dict[str, Any]] = []
     for score, path in rank_agent_paths(graph, top_k=top_k):
         results.append({

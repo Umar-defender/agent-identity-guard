@@ -4,10 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import networkx as nx
-
 from agent_identity_guard.collectors import collect_all
-from agent_identity_guard.graph import build_graph
+from agent_identity_guard.graph import DiGraph, build_graph
 from agent_identity_guard.hardening import (
     apply_removals,
     exact_harden,
@@ -25,7 +23,7 @@ LAB = Path(__file__).resolve().parents[1] / "lab"
 AGENTS = [f"agent:{name}" for name in ["sales", "devops", "report", "support", "data"]]
 
 
-def lab_graph_and_manifests() -> tuple[nx.DiGraph[str], list[AgentPurposeManifest]]:
+def lab_graph_and_manifests() -> tuple[DiGraph, list[AgentPurposeManifest]]:
     return build_graph(collect_all(LAB / "config")), load_manifests(LAB / "manifests")
 
 

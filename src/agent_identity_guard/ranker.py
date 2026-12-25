@@ -9,11 +9,10 @@ from __future__ import annotations
 
 import math
 
-import networkx as nx
 from sklearn.ensemble import RandomForestClassifier  # type: ignore[import-untyped]
 
 from agent_identity_guard.generator import generate_environment
-from agent_identity_guard.graph import SENSITIVE_EDGES, build_graph, find_paths, rule_score
+from agent_identity_guard.graph import SENSITIVE_EDGES, DiGraph, build_graph, find_paths, rule_score
 from agent_identity_guard.schema import EdgeType, NodeType
 
 FEATURE_NAMES = [
@@ -24,7 +23,7 @@ FEATURE_NAMES = [
 ]
 
 
-def path_features(graph: nx.DiGraph[str], path: list[str]) -> list[float]:
+def path_features(graph: DiGraph, path: list[str]) -> list[float]:
     probs, sensitive, secret, credential, role, systems = [], 0, 0, 0, 0, set()
     for a, b in zip(path, path[1:], strict=False):
         data = graph[a][b]
@@ -49,7 +48,7 @@ def path_features(graph: nx.DiGraph[str], path: list[str]) -> list[float]:
     ]
 
 
-def is_dangerous(graph: nx.DiGraph[str], path: list[str]) -> bool:
+def is_dangerous(graph: DiGraph, path: list[str]) -> bool:
     """Ground-truth label: reaches critical data through a sensitive door."""
     criticality = float(graph.nodes[path[-1]].get("criticality", 0.0))
     sensitive = any(EdgeType(graph[a][b]["type"]) in SENSITIVE_EDGES
@@ -57,7 +56,7 @@ def is_dangerous(graph: nx.DiGraph[str], path: list[str]) -> bool:
     return criticality >= 0.8 and sensitive
 
 
-def _paths_and_labels(graph: nx.DiGraph[str]) -> list[tuple[list[str], bool]]:
+def _paths_and_labels(graph: DiGraph) -> list[tuple[list[str], bool]]:
     agents = [n for n, d in graph.nodes(data=True) if d["type"] == NodeType.AGENT.value]
     resources = [n for n, d in graph.nodes(data=True) if d["type"] == NodeType.RESOURCE.value]
     return [(path, is_dangerous(graph, path))

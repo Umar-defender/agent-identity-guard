@@ -12,9 +12,7 @@ import random
 from collections.abc import Callable
 from dataclasses import dataclass
 
-import networkx as nx
-
-from agent_identity_guard.graph import SENSITIVE_EDGES
+from agent_identity_guard.graph import SENSITIVE_EDGES, DiGraph, NoPathError, shortest_path
 from agent_identity_guard.schema import EdgeType
 
 
@@ -28,11 +26,11 @@ class AttackResult:
     path: list[str]
 
 
-def _try_edge(graph: nx.DiGraph[str], a: str, b: str, rng: random.Random) -> bool:
+def _try_edge(graph: DiGraph, a: str, b: str, rng: random.Random) -> bool:
     return rng.random() <= float(graph[a][b].get("probability", 1.0))
 
 
-def _walk(graph: nx.DiGraph[str], start: str, target: str,
+def _walk(graph: DiGraph, start: str, target: str,
           choose: Callable[[str, list[str]], str], rng: random.Random,
           max_steps: int = 30) -> tuple[bool, list[str]]:
     current, path, visited = start, [start], {start}
@@ -51,13 +49,13 @@ def _walk(graph: nx.DiGraph[str], start: str, target: str,
     return current == target, path
 
 
-def random_attacker(graph: nx.DiGraph[str], start: str, target: str,
+def random_attacker(graph: DiGraph, start: str, target: str,
                     rng: random.Random) -> AttackResult:
     ok, path = _walk(graph, start, target, lambda _c, ns: rng.choice(ns), rng)
     return AttackResult("random", start, target, ok, len(path) - 1, path)
 
 
-def greedy_attacker(graph: nx.DiGraph[str], start: str, target: str,
+def greedy_attacker(graph: DiGraph, start: str, target: str,
                     rng: random.Random) -> AttackResult:
     def choose(current: str, neighbours: list[str]) -> str:
         def promise(node: str) -> float:
@@ -71,13 +69,13 @@ def greedy_attacker(graph: nx.DiGraph[str], start: str, target: str,
     return AttackResult("greedy", start, target, ok, len(path) - 1, path)
 
 
-def cheapest_path_attacker(graph: nx.DiGraph[str], start: str, target: str,
+def cheapest_path_attacker(graph: DiGraph, start: str, target: str,
                            rng: random.Random) -> AttackResult:
     def cost(a: str, b: str, data: dict) -> float:  # type: ignore[type-arg]
         return -math.log(max(float(data.get("probability", 1.0)), 1e-9)) + 0.05
     try:
-        planned = nx.shortest_path(graph, start, target, weight=cost)
-    except (nx.NetworkXNoPath, nx.NodeNotFound):
+        planned = shortest_path(graph, start, target, weight=cost)
+    except NoPathError:
         return AttackResult("cheapest", start, target, False, 0, [start])
     path = [planned[0]]
     for a, b in zip(planned, planned[1:], strict=False):
@@ -87,7 +85,7 @@ def cheapest_path_attacker(graph: nx.DiGraph[str], start: str, target: str,
     return AttackResult("cheapest", start, target, True, len(path) - 1, path)
 
 
-def explorer_attacker(graph: nx.DiGraph[str], start: str, target: str,
+def explorer_attacker(graph: DiGraph, start: str, target: str,
                       rng: random.Random, epsilon: float = 0.3) -> AttackResult:
     """Partial knowledge: explores, remembers which doors looked promising."""
     memory: dict[str, float] = {}
@@ -111,7 +109,7 @@ ATTACKERS = {
 }
 
 
-def run_attackers(graph: nx.DiGraph[str], starts: list[str], target: str,
+def run_attackers(graph: DiGraph, starts: list[str], target: str,
                   seeds: int = 10) -> dict[str, dict[str, float]]:
     """Success rate and mean steps per attacker, averaged over starts x seeds."""
     summary: dict[str, dict[str, float]] = {}
