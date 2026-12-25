@@ -6,7 +6,7 @@
 - **Status:** Map → Rank → Attack → Harden → Enforce → Re-test loop built and tested in a simulated lab with fake data only. Unified graph finds 6/6 planted chains (single views 0/6); 3 minimal removals take dangerous paths 17 → 0, cheapest attacker 100% → 0%, agent task success stays 100%, detector recall 100%.
 
 - **Deadline:** 2 to 3 months from 2026-12-25 (12-week compressed plan, core by week 10)
-- **Live demo:** Streamlit dashboard built and tested locally (AppTest clean); public deploy on share.streamlit.io pending Umar's sign-in (fake lab data only)
+- **Live demo:** LIVE and verified 2026-12-25: https://agent-identity-guard-9gbxma57mhrwzzcvckuwvv.streamlit.app/ (fake lab data only; repo public)
 
 ## Mission in one line
 Map → Rank → Attack → Harden → Enforce → Re-test: a research prototype that graphs cloud, Kubernetes and AI-agent identities/permissions, ranks dangerous paths, simulates attackers, hardens with the smallest safe changes, and detects purpose-violating agent actions.
@@ -26,7 +26,7 @@ Pinned in step 0.5 (kubectl v1.31.0, kind v0.24.0, Terraform v1.9.8, Helm v3.16.
 `docs/ROADMAP.md` written 2026-12-25 before building; gates G0–G5 toward v1.0.0 reproducible research prototype (not a certified product).
 
 ## Open tasks (only Umar can do these)
-- [ ] Deploy live demo: share.streamlit.io → sign in with GitHub → deploy `app.py` (make repo public or grant Streamlit access); send Muse the live link
+- [x] Deploy live demo and send Muse the live link (done 2026-12-25, verified loading with correct metrics)
 - [ ] Confirm GitHub Actions tab is green
 - [ ] Answer: is there a university project guide / report format?
 - [ ] Read `docs/REPORT.md` before submission

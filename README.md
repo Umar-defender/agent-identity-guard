@@ -28,8 +28,12 @@ agent task success stays 100%. See [docs/ROADMAP.md](docs/ROADMAP.md) and
 
 ## Live demo
 
-Streamlit dashboard in `app.py`, fake lab data only. Deploy free on Streamlit
-Community Cloud following [docs/DEPLOY.md](docs/DEPLOY.md).
+**Try it live (fake lab data only):** https://agent-identity-guard-9gbxma57mhrwzzcvckuwvv.streamlit.app/
+
+Anyone with the link can open it, run the simulated attackers, apply the
+smallest hardening set, and watch attack success fall to 0% while agent
+task success stays at 100%. It may sleep after long inactivity and wake
+when visited.
 
 ## Licence
 
