@@ -26,8 +26,9 @@ AGENTS = [f"agent:{n}" for n in ["sales", "devops", "report", "support", "data"]
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="agent-identity-guard")
-    parser.add_argument("command", choices=["map", "attack", "harden", "detect",
-                                            "export", "policy", "scan-k8s", "scan-aws", "scan"])
+    parser.add_argument("command", choices=[
+        "map", "attack", "harden", "detect", "export", "policy",
+        "scan-k8s", "scan-aws", "scan", "harden-apply"])
     parser.add_argument("--format", choices=["json", "sarif"], default="json")
     parser.add_argument("--namespace", default=None,
                         help="scan-k8s: namespace to scan (default: all)")
@@ -38,6 +39,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--k8s", action="store_true", help="scan: include Kubernetes")
     parser.add_argument("--aws", action="store_true", help="scan: include AWS")
     parser.add_argument("--out", default="scan-output", help="scan: output folder")
+    parser.add_argument("--apply", action="store_true",
+                        help="harden-apply: really run fix commands (default dry-run)")
     args = parser.parse_args(argv)
     if args.command == "scan-k8s":
         from agent_identity_guard.k8s_live import collect_live
@@ -74,6 +77,24 @@ def main(argv: list[str] | None = None) -> int:
         print(format_report(report))
         print(f"\nWrote {args.out}/findings.json, findings.sarif, map.html")
         return 1 if report["dangerous_paths"] else 0
+    if args.command == "harden-apply":
+        from agent_identity_guard.apply import apply_fixes, format_plan, plan_fixes
+        lab_graph = build_graph(collect_all(ROOT / "lab" / "config"))
+        lab_manifests = load_manifests(ROOT / "lab" / "manifests")
+        result = greedy_harden(lab_graph, lab_manifests)
+        fixes = plan_fixes(result.removed_edges)
+        print(format_plan(fixes))
+        if not args.apply:
+            return 0
+        print("\nApplying (approved)...")
+        for line in apply_fixes(fixes):
+            print(line)
+        hardened = apply_removals(lab_graph, result.removed_edges)
+        print(f"Re-scan: dangerous paths "
+              f"{result.dangerous_paths_before} -> "
+              f"{len(rank_agent_paths(hardened, top_k=100))}, "
+              f"agent task success {result.task_success_rate:.0%}")
+        return 0
     graph = build_graph(collect_all(ROOT / "lab" / "config"))
     manifests = load_manifests(ROOT / "lab" / "manifests")
     if args.command == "map":
