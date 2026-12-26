@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from agent_identity_guard.collectors import collect_all  # noqa: E402
 from agent_identity_guard.detector import PurposeDetector, evaluate  # noqa: E402
 from agent_identity_guard.graph import build_graph, rank_agent_paths  # noqa: E402
+from agent_identity_guard.graph_ui import graph_html  # noqa: E402
 from agent_identity_guard.hardening import (  # noqa: E402
     apply_removals,
     exact_harden,
@@ -47,6 +48,17 @@ col2.metric("Graph edges", graph.number_of_edges())
 col3.metric("Dangerous paths", f"{hardening.dangerous_paths_before} -> "
             f"{hardening.dangerous_paths_after}")
 col4.metric("Agent task success", f"{hardening.task_success_rate:.0%}")
+
+st.header("Identity map — click, zoom, search (like BloodHound)")
+pick_col, view_col = st.columns(2)
+picked = pick_col.selectbox("Highlight dangerous routes from agent", AGENTS)
+view = view_col.radio("Graph view", ["Before hardening", "After hardening"],
+                      horizontal=True)
+shown = graph if view == "Before hardening" else hardened
+st.iframe(graph_html(shown, highlight_from=picked), height=760)
+st.caption("Red arrows are every route from the picked agent to "
+           "resource:prod-data. Switch to After hardening: the red routes "
+           "are gone, agent jobs still work.")
 
 st.header("Most dangerous paths (rule score)")
 for score, path in rank_agent_paths(graph, top_k=8):
