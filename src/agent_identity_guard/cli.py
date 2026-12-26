@@ -27,18 +27,28 @@ AGENTS = [f"agent:{n}" for n in ["sales", "devops", "report", "support", "data"]
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="agent-identity-guard")
     parser.add_argument("command", choices=["map", "attack", "harden", "detect",
-                                            "export", "policy", "scan-k8s"])
+                                            "export", "policy", "scan-k8s", "scan-aws"])
     parser.add_argument("--format", choices=["json", "sarif"], default="json")
     parser.add_argument("--namespace", default=None,
                         help="scan-k8s: namespace to scan (default: all)")
     parser.add_argument("--kubeconfig", default=None)
     parser.add_argument("--context", default=None)
+    parser.add_argument("--endpoint-url", default=None,
+                        help="scan-aws: LocalStack endpoint, e.g. http://localhost:4566")
     args = parser.parse_args(argv)
     if args.command == "scan-k8s":
         from agent_identity_guard.k8s_live import collect_live
         live = build_graph(collect_live(args.namespace, args.kubeconfig,
                                         args.context))
         print(f"LIVE cluster: {live.number_of_nodes()} nodes, "
+              f"{live.number_of_edges()} edges")
+        for score, path in rank_agent_paths(live, top_k=10):
+            print(f"{score:.3f}  " + " -> ".join(path))
+        return 0
+    if args.command == "scan-aws":
+        from agent_identity_guard.aws_live import collect_live as aws_collect
+        live = build_graph(aws_collect(args.endpoint_url))
+        print(f"LIVE AWS: {live.number_of_nodes()} nodes, "
               f"{live.number_of_edges()} edges")
         for score, path in rank_agent_paths(live, top_k=10):
             print(f"{score:.3f}  " + " -> ".join(path))
