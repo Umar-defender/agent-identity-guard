@@ -28,7 +28,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="agent-identity-guard")
     parser.add_argument("command", choices=[
         "map", "attack", "harden", "detect", "export", "policy",
-        "scan-k8s", "scan-aws", "scan", "harden-apply"])
+        "scan-k8s", "scan-aws", "scan", "harden-apply", "guard"])
     parser.add_argument("--format", choices=["json", "sarif"], default="json")
     parser.add_argument("--namespace", default=None,
                         help="scan-k8s: namespace to scan (default: all)")
@@ -39,6 +39,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--k8s", action="store_true", help="scan: include Kubernetes")
     parser.add_argument("--aws", action="store_true", help="scan: include AWS")
     parser.add_argument("--out", default="scan-output", help="scan: output folder")
+    parser.add_argument("--audit-log", default=None,
+                        help="guard: JSONL audit log file, or - for stdin")
     parser.add_argument("--apply", action="store_true",
                         help="harden-apply: really run fix commands (default dry-run)")
     args = parser.parse_args(argv)
@@ -95,6 +97,21 @@ def main(argv: list[str] | None = None) -> int:
               f"{len(rank_agent_paths(hardened, top_k=100))}, "
               f"agent task success {result.task_success_rate:.0%}")
         return 0
+    if args.command == "guard":
+        import sys as _sys
+
+        from agent_identity_guard.guard import format_decisions, guard_stream
+        lab_graph = build_graph(collect_all(ROOT / "lab" / "config"))
+        detector = PurposeDetector(lab_graph,
+                                   load_manifests(ROOT / "lab" / "manifests"))
+        if args.audit_log and args.audit_log != "-":
+            lines = Path(args.audit_log).read_text().splitlines()
+        else:
+            lines = _sys.stdin.read().splitlines()
+        results = guard_stream(lines, detector)
+        print(format_decisions(results))
+        flagged = sum(1 for _, d in results if d.response.value != "allow")
+        return 1 if flagged else 0
     graph = build_graph(collect_all(ROOT / "lab" / "config"))
     manifests = load_manifests(ROOT / "lab" / "manifests")
     if args.command == "map":

@@ -38,3 +38,19 @@ when visited.
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).
+
+
+## Real tool commands (v1.0)
+
+```bash
+agent-identity-guard scan --k8s --aws        # one graph, ranked findings, map.html
+agent-identity-guard scan-k8s --namespace agents
+agent-identity-guard scan-aws --endpoint-url http://localhost:4566   # LocalStack
+agent-identity-guard harden-apply            # dry-run fix plan with rollback
+agent-identity-guard harden-apply --apply    # apply after approval, then re-scan
+agent-identity-guard guard --audit-log lab/audit/sample-events.jsonl
+```
+
+Collectors are read-only and metadata-only: secret values are never read.
+Live cluster/AWS runs need kind/LocalStack on your machine or CI
+(`scripts/lab-kind.sh`, `k8s/lab.yaml`).

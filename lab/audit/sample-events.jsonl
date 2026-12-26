@@ -1,0 +1,5 @@
+{"kind":"Event","verb":"get","user":{"username":"system:serviceaccount:agents:sales"},"objectRef":{"resource":"secrets","name":"platform-key","namespace":"agents"}}
+{"kind":"Event","verb":"list","user":{"username":"system:serviceaccount:agents:report"},"objectRef":{"resource":"configmaps","name":"settings","namespace":"agents"}}
+{"eventName":"GetSecretValue","userIdentity":{"arn":"arn:aws:sts::123456789012:assumed-role/data-role/session"},"requestParameters":{"secretId":"db-password"}}
+{"eventName":"AttachRolePolicy","userIdentity":{"arn":"arn:aws:sts::123456789012:assumed-role/sales-role/session"},"requestParameters":{}}
+{"kind":"Event","verb":"get","user":{"username":"kubernetes-admin"},"objectRef":{"resource":"secrets","name":"db-password","namespace":"agents"}}

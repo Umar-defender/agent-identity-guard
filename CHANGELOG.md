@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.0 — real tool (2026-12-26)
+- Interactive BloodHound-style identity map (search, zoom, click, route highlighting, before/after hardening).
+- Live Kubernetes collector via kubectl (read-only, secret metadata only, IRSA + hostNetwork detection).
+- Live AWS collector via boto3 (trust policies, wildcard policies, old access keys, secret metadata).
+- One-command `scan` merging Kubernetes + AWS into one ranked graph with JSON/SARIF/map.html reports and CI exit code.
+- `harden-apply`: exact fix commands with rollback, dry-run by default, re-scan proof.
+- `guard`: purpose-aware detector on Kubernetes audit-log and CloudTrail events.
+- 46 tests passing.
+
 ## 0.9.0 - 2026-12-25
 - G1 Map: schema, purpose manifests, lab with planted chains A-F, collectors,
   unified graph (50 nodes, 61 edges), rule ranking; all six chains found.
