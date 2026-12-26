@@ -27,9 +27,22 @@ AGENTS = [f"agent:{n}" for n in ["sales", "devops", "report", "support", "data"]
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="agent-identity-guard")
     parser.add_argument("command", choices=["map", "attack", "harden", "detect",
-                                            "export", "policy"])
+                                            "export", "policy", "scan-k8s"])
     parser.add_argument("--format", choices=["json", "sarif"], default="json")
+    parser.add_argument("--namespace", default=None,
+                        help="scan-k8s: namespace to scan (default: all)")
+    parser.add_argument("--kubeconfig", default=None)
+    parser.add_argument("--context", default=None)
     args = parser.parse_args(argv)
+    if args.command == "scan-k8s":
+        from agent_identity_guard.k8s_live import collect_live
+        live = build_graph(collect_live(args.namespace, args.kubeconfig,
+                                        args.context))
+        print(f"LIVE cluster: {live.number_of_nodes()} nodes, "
+              f"{live.number_of_edges()} edges")
+        for score, path in rank_agent_paths(live, top_k=10):
+            print(f"{score:.3f}  " + " -> ".join(path))
+        return 0
     graph = build_graph(collect_all(ROOT / "lab" / "config"))
     manifests = load_manifests(ROOT / "lab" / "manifests")
     if args.command == "map":
