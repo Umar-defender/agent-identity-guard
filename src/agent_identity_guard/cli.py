@@ -27,7 +27,7 @@ AGENTS = [f"agent:{n}" for n in ["sales", "devops", "report", "support", "data"]
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="agent-identity-guard")
     parser.add_argument("command", choices=["map", "attack", "harden", "detect",
-                                            "export", "policy", "scan-k8s", "scan-aws"])
+                                            "export", "policy", "scan-k8s", "scan-aws", "scan"])
     parser.add_argument("--format", choices=["json", "sarif"], default="json")
     parser.add_argument("--namespace", default=None,
                         help="scan-k8s: namespace to scan (default: all)")
@@ -35,6 +35,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--context", default=None)
     parser.add_argument("--endpoint-url", default=None,
                         help="scan-aws: LocalStack endpoint, e.g. http://localhost:4566")
+    parser.add_argument("--k8s", action="store_true", help="scan: include Kubernetes")
+    parser.add_argument("--aws", action="store_true", help="scan: include AWS")
+    parser.add_argument("--out", default="scan-output", help="scan: output folder")
     args = parser.parse_args(argv)
     if args.command == "scan-k8s":
         from agent_identity_guard.k8s_live import collect_live
@@ -53,6 +56,24 @@ def main(argv: list[str] | None = None) -> int:
         for score, path in rank_agent_paths(live, top_k=10):
             print(f"{score:.3f}  " + " -> ".join(path))
         return 0
+    if args.command == "scan":
+        from agent_identity_guard.scan import format_report, run_scan
+        parts, sources = [], []
+        if args.k8s:
+            from agent_identity_guard.k8s_live import collect_live as k8s_collect
+            parts.append(k8s_collect(args.namespace, args.kubeconfig, args.context))
+            sources.append("kubernetes")
+        if args.aws:
+            from agent_identity_guard.aws_live import collect_live as aws_collect2
+            parts.append(aws_collect2(args.endpoint_url))
+            sources.append("aws")
+        if not parts:
+            parts.append(collect_all(ROOT / "lab" / "config"))
+            sources.append("lab-config")
+        _, report = run_scan(parts, sources, out_dir=Path(args.out))
+        print(format_report(report))
+        print(f"\nWrote {args.out}/findings.json, findings.sarif, map.html")
+        return 1 if report["dangerous_paths"] else 0
     graph = build_graph(collect_all(ROOT / "lab" / "config"))
     manifests = load_manifests(ROOT / "lab" / "manifests")
     if args.command == "map":
