@@ -39,12 +39,12 @@ def graph_payload(graph: DiGraph, highlight_from: str | None = None,
         crit = float(attrs.get("criticality", 0.0))
         nodes.append({
             "id": node_id,
-            "label": node_id,
+            "label": node_id.split(":", 1)[-1],
             "title": f"{node_id}\ntype: {ntype}\ncriticality: {crit}",
             "color": NODE_COLORS.get(ntype, "#e2e8f0"),
             "shape": "box" if ntype == "resource" else "dot",
-            "size": 26 if ntype in ("agent", "resource") else 16,
-            "font": {"color": "#f8fafc", "size": 13},
+            "size": 30 if ntype in ("agent", "resource") else 20,
+            "font": {"color": "#f8fafc", "size": 15, "strokeWidth": 3, "strokeColor": "#020617"},
             "borderWidth": 3 if node_id in (highlight_from, target) else 1,
         })
     edges = []
@@ -100,7 +100,7 @@ const nodes = new vis.DataSet(data.nodes);
 const edges = new vis.DataSet(data.edges);
 const net = new vis.Network(document.getElementById('map'),
   {{nodes, edges}},
-  {{physics: {{barnesHut: {{gravitationalConstant: -9000, springLength: 140}},
+  {{physics: {{barnesHut: {{gravitationalConstant: -14000, springLength: 190}},
                stabilization: {{iterations: 220}}}},
     interaction: {{hover: true, tooltipDelay: 120}}}});
 net.on('click', p => {{
