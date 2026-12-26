@@ -154,7 +154,7 @@ def collect_aws(payloads: dict[str, Any]) -> GraphData:
 def collect_live(endpoint_url: str | None = None,
                  region: str = "us-east-1") -> GraphData:
     """Collect from AWS or LocalStack via boto3 (read-only calls only)."""
-    import boto3  # type: ignore[import-untyped]  # optional dependency, only needed for live AWS scans
+    import boto3  # type: ignore[import-not-found]  # optional dependency, only needed for live AWS scans
 
     iam = boto3.client("iam", endpoint_url=endpoint_url, region_name=region)
     roles = []
